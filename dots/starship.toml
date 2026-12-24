@@ -1,17 +1,31 @@
+format = "$username$hostname$directory$git_branch$git_status$python$cmd_duration$line_break$character"
 
-format = """
-$custom
-$character
-"""
+[username]
+format = "[$user]($style)@"
+style_root = "bold red"
 
-# -------- DIRECTORY TREE (ONLY WHEN NOT HOME) --------
-[custom.dir_tree]
-when = '[[ "$PWD" != "$HOME" ]]'
-command = 'echo "┌─  ${PWD/#$HOME/~}\n│"'
+[hostname]
+ssh_only = true
+format = "[$hostname](bold yellow) "
+
+[directory]
 style = "bold cyan"
+truncation_length = 4
+truncate_to_repo = false
 
-# -------- CHARACTER (SMART) --------
+[git_branch]
+format = "[$symbol$branch]($style) "
+
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+
+[python]
+format = "[(\\($virtualenv\\) )](green)"
+
+[cmd_duration]
+min_time = 2000
+format = "[$duration](yellow) "
+
 [character]
-success_symbol = "[󰣇 ❯](bold blue)"
-error_symbol   = "[󰣇 ❯](bold red)"
-
+success_symbol = "[❯](bold cyan)"
+error_symbol = "[❯](bold red)"

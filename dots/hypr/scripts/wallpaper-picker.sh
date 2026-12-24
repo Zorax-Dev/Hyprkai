@@ -1,53 +1,32 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -eu
 
-# Toggle rofi
-if pgrep -x rofi >/dev/null; then
-  pkill rofi
+if pgrep -u "$UID" -x rofi >/dev/null; then
+  pkill -u "$UID" -x rofi
   exit 0
 fi
 
-WALL_DIR="$HOME/Pictures/wallpapers"
-CACHE="$HOME/.cache/current_wallpaper"
+wall_dir="$HOME/Pictures/wallpapers"
+cache="$HOME/.cache"
+image=$(find "$wall_dir" -maxdepth 1 -type f -print0 | while IFS= read -r -d '' img; do
+  [[ $img == *$'\n'* ]] && continue
+  printf '%s\0icon\x1f%s\n' "$img" "$img"
+done | rofi -dmenu -no-custom -i -theme "$HOME/.config/rofi/wallpapers.rasi") || exit 0
+[[ -f "$image" ]] || exit 0
 
-IMG=$(find "$WALL_DIR" -maxdepth 1 -type f | while read -r img; do
-  printf "%s\x00icon\x1f%s\n" "$img" "$img"
-done | rofi -dmenu -i -theme ~/.config/rofi/wallpapers.rasi)
-
-[ -z "$IMG" ] && exit 0
-
-# Set wallpaper
-swww img "$IMG" \
-  --transition-type grow \
-  --transition-pos center \
-  --transition-duration 0.9
-
-# Cache
-echo "$IMG" >"$CACHE"
-ln -sf "$IMG" "$HOME/.cache/wallpaper"
-
-# Generate colors
-matugen image "$IMG"
-
-# Rofi current wallpaper (symlink)
-
-ROFI_CACHE="$HOME/.cache/rofi_wall.jpg"
-
-magick "$IMG" \
-  -resize 960x540^ \
-  -gravity center \
-  -extent 960x540 \
-  -quality 80 \
-  "$ROFI_CACHE"
-
-ln -sf "$ROFI_CACHE" "$HOME/.config/rofi/.current_wallpaper"
-
-# Reload GTK
-gsettings set org.gnome.desktop.interface gtk-theme "adw-gtk3-dark"
-
-# 🔥 RELIABLE Waybar reload
-pkill waybar
-waybar &
-
-pkill swaync
-swaync &
-
+mkdir -p "$cache"
+preview=$(mktemp "$cache/rofi-wall.XXXXXXXX.jpg")
+trap 'rm -f -- "$preview"' EXIT
+if ! magick "${image}[0]" -resize '960x540^' -gravity center -extent 960x540 -quality 80 "$preview"; then
+  notify-send "Wallpaper" "Could not read the selected image."
+  exit 1
+fi
+if ! matugen image "$image"; then
+  notify-send "Wallpaper" "Matugen could not generate the palette."
+  exit 1
+fi
+awww img "$image" --transition-type grow --transition-pos center --transition-duration 0.9
+mv -f -- "$preview" "$cache/rofi_wall.jpg"
+ln -sfn -- "$cache/rofi_wall.jpg" "$HOME/.config/rofi/.current_wallpaper"
+ln -sfn -- "$image" "$cache/wallpaper"
+printf '%s\n' "$image" > "$cache/current_wallpaper"

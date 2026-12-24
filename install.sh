@@ -71,12 +71,13 @@ PACKAGES=(
   # -----------------------------
   hyprland
   hyprlock
+  hypridle
   hyprpicker
   waybar
   swaync
   swayosd
   wlogout
-  swww
+  awww
   grim
   slurp
   swappy
