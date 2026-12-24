@@ -1,6 +1,8 @@
-@import "matugen/colors.css";
-
+@import "/home/zorax/.config/waybar/matugen/colors.css";
+/* @define-color main alpha(@color0, 0.7); */
+@define-color main @color0;
 * {
+
     font-family: "JetBrainsMono Nerd Font";
     font-weight: 700;
     font-size: 14px;
@@ -10,60 +12,89 @@
 }
 
 window#waybar {
-    background-color: #000000;
-    color: #dedede;
-    border: 1px solid #303030;
+    background-color: alpha(@background, 0.95);
+    color: #b8b8b8;
+    border: 1px solid @on_secondary_fixed_variant;
+    border-radius: 5px;
+    /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5); */
+    /* margin: 5px 10px; */
+    
 }
 
 #custom-logo {
+    background-color: #d08770;
+    color: #1a1a1a;
     padding: 0 8px;
     font-weight: bold;
 }
 
 #tags {
-    margin-left: 0;
+    /* color: @color6; */
+    background-color: transparent;
+    margin-left: 0px;
     border-radius: 4px;
-}
-
-#workspaces {
-    border: 1px solid #303030;
-}
-
-#tags button,
-#workspaces button {
-    background: transparent;
-    color: #dedede;
-    box-shadow: none;
-    text-shadow: none;
 }
 
 #tags button {
     padding: 0 6px;
+    background-color: transparent;
+    color: @secondary_fixed_dim;
     border-radius: 0;
     min-width: 12px;
 }
 
-#tags button:first-child {
-    border-radius: 10px 0 0 10px;
+#tags button.focused {
+    background-color: @scrim;
+    color: @secondary_fixed_dim;
+    border: 1px solid @priary_fixed;
+    /* font-weight: 900; */
 }
 
-#workspaces button {
-    padding: 5px 8px;
+#tags button:first-child {
+   border-radius: 10px 0 0 10px;
+   margin-left: 0;
 }
+
+#workspaces {
+      border-radius: 5px;
+  border: 1px solid @on_secondary_fixed_variant;
+}
+#workspaces button {
+    color: @foreground;
+    padding: 5px 8px;
+    border-radius: 5px;
+    background-color: transparent;
+}
+
+#workspaces button.active {
+    color: @primary;
+    border-radius: 3px;
+    border: 2px solid @secondary_fixed_dim;
+
+}
+/* #tags { */
+/*   background-color: transparent; */
+/* } */
 
 #window {
-    margin-left: 10px;
+  margin-left: 10px;
+  color: @primary    ;
 }
+/* #workspaces button:hover { */
+/*     background-color: transparent; */
+/*     color: @color6; */
+/* } */
 
 #custom-separator1,
 #custom-separator2 {
+    color: @secondary;
     padding: 0 6px;
 }
 
 #custom-suckless {
+    color: @secondary;
     padding: 0 4px;
 }
-
 #tray {
     background-color: transparent;
     padding: 0 8px;
@@ -78,54 +109,58 @@ window#waybar {
 }
 
 #clock {
+    color: @secondary;
     padding: 0 8px 0 4px;
+
 }
 
 #custom-cava {
-    padding: 5px 7px;
-    border-radius: 3px;
-    border: 1px solid #303030;
+  color: @secondary;
+  padding: 5px 7px;
+  border-radius: 3px;
+  border: 1px solid @on_secondary_fixed_variant;
 }
 
 #battery,
 #pulseaudio,
 #backlight,
 #network,
-#custom-weather,
+#custom-weather, 
 #custom-power,
 #custom-menu,
 #power-profiles-daemon {
-    padding: 0 4px;
+    color: @secondary;
+    padding: 0 4px 0 4px;
+
 }
 
 #custom-media-info {
+    color: @secondary_fixed_dim;
     margin: 0 4px 0 1px;
-    padding: 0 11px;
+    padding: 0 11px 0 11px;
 }
 
 #media {
     margin: 0 4px 0 25px;
+    padding: 0 11px 0 11px;
+
+ 
+
 }
 
 #custom-media-prev,
 #custom-media-play,
 #custom-media-next {
     padding: 0 8px;
+    color: @on_surface;
 }
-
-#tags button:hover,
-#workspaces button:hover,
-#pulseaudio:hover,
-#custom-media-info:hover,
 #custom-media-prev:hover,
 #custom-media-play:hover,
 #custom-media-next:hover {
-    background: @primary_container;
-    color: @on_primary_container;
+    color: @primary_fixed_dim;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 100px;
 }
 
-#tags button.focused,
-#workspaces button.active {
-    background: @primary;
-    color: @on_primary;
-}
+
+
