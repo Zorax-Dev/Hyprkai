@@ -10,7 +10,7 @@
 }
 
 window#waybar {
-    background-color: alpha(@background, 0.95);
+    background-color: alpha(mix(@surface, @source_color, 0.24), 0.96);
     color: @on_surface;
     border: 1px solid @on_secondary_fixed_variant;
     border-radius: 5px;
@@ -65,9 +65,10 @@ window#waybar {
 }
 
 #workspaces button.active {
-    color: @primary;
+    background-color: @primary_container;
+    color: @on_primary_container;
     border-radius: 3px;
-    border: 2px solid @secondary_fixed_dim;
+    border: 2px solid @source_color;
 
 }
 /* #tags { */

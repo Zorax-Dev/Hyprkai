@@ -6,17 +6,17 @@
 */
 
 /* 🔥 ACCENT — AUTO (Matugen) */
-@define-color accent_color #ffb596;
-@define-color accent_bg_color #ffb596;
-@define-color accent_fg_color #360f00;
+@define-color accent_color #adc6ff;
+@define-color accent_bg_color #adc6ff;
+@define-color accent_fg_color #001a41;
 
 /* 🧠 BACKGROUNDS — AUTO */
-@define-color window_bg_color #1a110e;
-@define-color headerbar_bg_color #1a110e;
-@define-color popover_bg_color #1a110e;
+@define-color window_bg_color #111318;
+@define-color headerbar_bg_color #111318;
+@define-color popover_bg_color #111318;
 
-@define-color view_bg_color #1a110e;
-@define-color card_bg_color #1a110e;
+@define-color view_bg_color #111318;
+@define-color card_bg_color #111318;
 
 /* 🔒 TEXT — LOCKED (clear, consistent) */
 @define-color window_fg_color #eaeaf0;

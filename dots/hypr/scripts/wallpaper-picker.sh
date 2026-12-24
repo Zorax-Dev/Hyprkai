@@ -21,7 +21,7 @@ if ! magick "${image}[0]" -resize '960x540^' -gravity center -extent 960x540 -qu
   notify-send "Wallpaper" "Could not read the selected image."
   exit 1
 fi
-if ! matugen image "$image"; then
+if ! matugen image -t scheme-smart "$image"; then
   notify-send "Wallpaper" "Matugen could not generate the palette."
   exit 1
 fi

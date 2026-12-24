@@ -1,6 +1,6 @@
 [config]
-prefer = "saturation"
-fallback_color = "#82aaff"
+source_color_index = 0
+fallback_color = "#808080"
 
 [templates.waybar]
 input_path = "templates/waybar.css"
@@ -32,3 +32,8 @@ post_hook = "pkill -USR1 -u $(id -u) -x kitty || true"
 [templates.hyprlock]
 input_path = "templates/hyprlock.conf"
 output_path = "~/.config/hypr/colors/colors.conf"
+
+[templates.hyprland_borders]
+input_path = "templates/borders.lua"
+output_path = "~/.config/hypr/colors/borders.lua"
+post_hook = """if [ -n "$HYPRLAND_INSTANCE_SIGNATURE" ] && [ -f "$HOME/.config/hypr/hyprland.lua" ]; then hyprctl eval 'dofile(os.getenv("HOME") .. "/.config/hypr/colors/borders.lua")'; fi"""

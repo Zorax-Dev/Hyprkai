@@ -10,11 +10,6 @@ hl.config({
 
         border_size = 1,
 
-        col = {
-            active_border   = { colors = { "rgba(e8eaedee)", "rgba(e8eaedee)" }, angle = 45 },
-            inactive_border = "rgba(595959aa)",
-        },
-
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
         resize_on_border = false,
 
@@ -93,3 +88,5 @@ hl.animation({ leaf = "zoomFactor",          enabled = true, speed = 7,    bezie
 hl.animation({ leaf = "specialWorkspaceIn",  enabled = true, speed = 1.42, bezier = "default",      style = "slidevert" })
 hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 1.42, bezier = "almostLinear", style = "slidevert" })
 hl.animation({ leaf = "windowsMove",         enabled = true, speed = 2.42, bezier = "almostLinear", style = "slide" })
+
+require("colors.borders")
